@@ -1,12 +1,16 @@
 from player import show_player, create_player
-from rooms import room_made_in_heaven, room_of_agony
+from rooms import room_made_in_heaven, room_of_agony, hall_of_judgement
 from enemies import guard
 from combat import start_combat
 
 player = create_player()
 show_player(player)
 
-next_room = room_made_in_heaven(player)
-
-if next_room == "Room of Agony":
-    next_room2 = room_of_agony(player)
+current_room = "Made in Heaven"
+while current_room != "":
+    if current_room == "Made in Heaven":
+        current_room = room_made_in_heaven(player)
+    elif current_room == "Room of Agony":
+        current_room = room_of_agony(player)
+    elif current_room == "Hall of Judgement":
+        current_room = hall_of_judgement(player)

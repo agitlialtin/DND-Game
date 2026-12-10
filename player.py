@@ -1,7 +1,7 @@
 def create_player():
     a = input(f"Give your hero a name: ")
     inventory = ["Health Potion"]
-    player_info = {"Name": a, "Health": 20, "Health Potions": 1, "Shield Potions": 0, "Strength": 1, "Dexterity": 1, "Intelligence": 1, "Charisma": 1, "Wit": 1, "Inventory": inventory}
+    player_info = {"Name": a, "Health": 20, "Health Potions": 1, "Strength": 1, "Dexterity": 1, "Intelligence": 1, "Charisma": 1, "Wit": 1, "Inventory": inventory}
     b = input(f"You can choose one role, this role will determine your attributes. Those are your choices:\n"
               f"Attributes/Roles    | Brute | Scout | Scholar | Charmer | Investigator |\n"
               f"Strength:           |   3   |   1   |    1    |    1    |       1      |\n"
@@ -38,8 +38,7 @@ def show_player(player):
           f"Intelligence:   {player["Intelligence"]}\n"
           f"Charisma:       {player["Charisma"]}\n"
           f"Wit:            {player["Wit"]}\n"
-          f"Health Potions: {player["Health Potions"]}\n"
-          f"Shield Potions: {player["Shield Potions"]}")
+          f"Health Potions: {player["Health Potions"]}")
     if player["Inventory"] == []:
         print(f"Your inventory is empty.")
     else:
