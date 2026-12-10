@@ -1,6 +1,6 @@
 def create_player():
     a = input(f"Give your hero a name: ")
-    inventory = []
+    inventory = ["Health Potion"]
     player_info = {"Name": a, "Health": 20, "Health Potions": 1, "Shield Potions": 0, "Strength": 1, "Dexterity": 1, "Intelligence": 1, "Charisma": 1, "Wit": 1, "Inventory": inventory}
     b = input(f"You can choose one role, this role will determine your attributes. Those are your choices:\n"
               f"Attributes/Roles    | Brute | Scout | Scholar | Charmer | Investigator |\n"
