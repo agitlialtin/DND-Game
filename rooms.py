@@ -3,7 +3,7 @@ train_component = {"name": "Train Component", "item": "Coin", "searched": False}
 boot = {"name": "Boot", "item": "Health Potion", "searched": False}
 table = {"name": "Table", "item": "Note", "searched": False}
 cd_player = {"name": "CD Player", "item": "Secret Room Key", "searched": False}
-moon_model = {"name": "Moon Model", "item": "Health Potion", "searched": False}
+moon_model = {"name": "Moon Model", "item": "Coin", "searched": False}
 room_of_agony = {"name": "Room of Agony"}
 madeinheaven_objects = [train_component, boot, table, cd_player, moon_model, father_pucci, room_of_agony]
 def room_made_in_heaven(player):
@@ -16,6 +16,12 @@ def room_made_in_heaven(player):
     print(f"0. Inventory")
     while True:
         player["Inventory"].sort()
+        while player["Inventory"].count("Coin") >= 3:
+            print(f"Your 3 coins got turned into a health potion.")
+            player["Inventory"].append("Health Potion")
+            player["Inventory"].remove("Coin")
+            player["Inventory"].remove("Coin")
+            player["Inventory"].remove("Coin")
         try:
             n = int(input(f"What do you want to interact with? Write the number here: "))
         except ValueError:
@@ -53,6 +59,8 @@ def room_made_in_heaven(player):
                     break
                 if player["Inventory"][k - 1] == "Coin":
                     print(f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                elif player["Inventory"][k - 1] == "Fate Changer":
+                    print(f"An ancient artifact said to hold the power to defy destiny itself. It is said that those who possess it can change an outcome that was once thought inevitable. But be warned... fate always demands a price.")
                 elif player["Inventory"][k - 1] == "Ring of Wisdom":
                     print(f"A ring that makes you more clever? Sounds interesting...(Your intelligence goes up by 3!)")
                 elif player["Inventory"][k - 1] == "Note":
@@ -98,7 +106,7 @@ def room_made_in_heaven(player):
                 elif player["Inventory"][k - 1] == "Fireball Spell":
                     print(f"A fireball spell, might come in handy in fights.")
                 elif player["Inventory"][k - 1] == "Antique Sword":
-                    print(f"An used, old but sharp sword. Might come in handy in fights.(It grants you +3 strength boost!)")
+                    print(f"A used, old but sharp sword. Might come in handy in fights.(It grants you +3 strength boost!)")
                 elif player["Inventory"][k - 1] == "Copper Armor":
                     print(f"A copper armor that is still in good shape.(It grants you +10 HP!)")
         elif n == 7:
@@ -136,8 +144,8 @@ def room_made_in_heaven(player):
                     print(f"Father Pucci: ???")
             elif madeinheaven_objects[n - 1]["spoken"] == True:
                 print(f"Father Pucci does not care about you no more...")
-        elif n == 4:
-            if madeinheaven_objects[n-1]["searched"] == False:
+        elif n == 4 or n == 3:
+            if madeinheaven_objects[n - 1]["searched"] == False:
                 madeinheaven_objects[n - 1]["searched"] = True
                 print(f"You searched: {(madeinheaven_objects[n - 1])["name"]}")
                 x = random.randint(1, 20)
@@ -153,7 +161,7 @@ def room_made_in_heaven(player):
                     print(f"You found nothing.")
             else:
                 print(f"You have already searched the object!")
-        elif n != 6 and n != 7 and n != 0 and n != 4:
+        elif n != 6 and n != 7 and n != 0 and n != 4 and n != 3:
             if madeinheaven_objects[n-1]["searched"] == False:
                 madeinheaven_objects[n - 1]["searched"] = True
                 print(f"You searched: {(madeinheaven_objects[n - 1])["name"]}")
@@ -189,6 +197,12 @@ def room_of_agony(player):
     print(f"0. Inventory")
     while True:
             player["Inventory"].sort()
+            while player["Inventory"].count("Coin") >= 3:
+                print(f"Your 3 coins got turned into a health potion.")
+                player["Inventory"].append("Health Potion")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
             try:
                 m = int(input(f"What do you want to interact with? Write the number here: "))
             except ValueError:
@@ -227,8 +241,9 @@ def room_of_agony(player):
                         print(f"You closed your inventory.")
                         break
                     if player["Inventory"][k - 1] == "Coin":
-                        print(
-                            f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                        print(f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                    elif player["Inventory"][k - 1] == "Fate Changer":
+                        print(f"An ancient artifact said to hold the power to defy destiny itself. It is said that those who possess it can change an outcome that was once thought inevitable. But be warned... fate always demands a price.")
                     elif player["Inventory"][k - 1] == "Ring of Wisdom":
                         print(f"A ring that makes you more clever? Sounds interesting...(Your intelligence goes up by 3!)")
                     elif player["Inventory"][k - 1] == "Note":
@@ -380,6 +395,12 @@ def hall_of_judgement(player):
     print(f"0. Inventory")
     while True:
             player["Inventory"].sort()
+            while player["Inventory"].count("Coin") >= 3:
+                print(f"Your 3 coins got turned into a health potion.")
+                player["Inventory"].append("Health Potion")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
             try:
                 m = int(input(f"What do you want to interact with? Write the number here: "))
             except ValueError:
@@ -401,8 +422,7 @@ def hall_of_judgement(player):
                 print(f"0.Exit inventory.")
                 while True:
                     try:
-                        k = int(
-                            input(f"What do you want to interact with from your inventory? Write the number here: "))
+                        k = int(input(f"What do you want to interact with from your inventory? Write the number here: "))
                     except ValueError:
                         print(f"Please enter a valid number: ")
                         continue
@@ -418,8 +438,9 @@ def hall_of_judgement(player):
                         print(f"You closed your inventory.")
                         break
                     if player["Inventory"][k - 1] == "Coin":
-                        print(
-                            f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                        print(f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                    elif player["Inventory"][k - 1] == "Fate Changer":
+                        print(f"An ancient artifact said to hold the power to defy destiny itself. It is said that those who possess it can change an outcome that was once thought inevitable. But be warned... fate always demands a price.")
                     elif player["Inventory"][k - 1] == "Ring of Wisdom":
                         print(f"A ring that makes you more clever? Sounds interesting...(Your intelligence goes up by 3!)")
                     elif player["Inventory"][k - 1] == "Note":
@@ -529,3 +550,358 @@ def hall_of_judgement(player):
                         print(f"You found nothing.")
                 else:
                     print(f"You have already searched the object!")
+debate_stand = {"name": "Master Debater's Stand", "item": "Fate Changer", "searched": False}
+ancient_scroll = {"name": "Ancient Scroll", "item": "Fireball Spell", "searched": False}
+hall_of_judgement_room = {"name": "Hall of Judgement"}
+secret_room_objects = [debate_stand, hall_of_judgement_room, ancient_scroll]
+def secret_room(player):
+    print(f"After all your effort you have finally entered the secret room.")
+    number = 1
+    for i in secret_room_objects:
+        print(f"{number}. {i["name"]}")
+        number += 1
+    print(f"0. Inventory")
+    while True:
+            player["Inventory"].sort()
+            while player["Inventory"].count("Coin") >= 3:
+                print(f"Your 3 coins got turned into a health potion.")
+                player["Inventory"].append("Health Potion")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+            try:
+                m = int(input(f"What do you want to interact with? Write the number here: "))
+            except ValueError:
+                print(f"Please enter a valid number.")
+                continue
+            while m < 0 or m > 3:
+                try:
+                    m = int(input(f"Invalid choice, please try again: "))
+                    if 0 <= m <= 3:
+                        break
+                except ValueError:
+                    print(f"Please enter a valid number.")
+                    continue
+            numara = 1
+            if m == 3:
+                if ancient_scroll["searched"] == False:
+                    ancient_scroll["searched"] = True
+                    print(f"As you explore the room, something catches your eye: an ancient scroll lying nearby.\n"
+                          f"Unable to resist your curiosity, you carefully unroll it.\n"
+                          f"Suddenly, the scroll begins to glow, releasing a shower of shimmering sparks.\n"
+                          f"As the light fades, you find yourself holding a Fireball Spell.")
+                    player["Inventory"].append("Fireball Spell")
+                elif ancient_scroll["searched"] == True:
+                    print(f"You have already searched the object.")
+            elif m == 2:
+                print(f"You head back to the room 'Hall of Judgement'.")
+                return "Hall of Judgement"
+            elif m == 0:
+                for j in player["Inventory"]:
+                    print(f"{numara}.{j}")
+                    numara += 1
+                print(f"0.Exit inventory.")
+                while True:
+                    try:
+                        k = int(input(f"What do you want to interact with from your inventory? Write the number here: "))
+                    except ValueError:
+                        print(f"Please enter a valid number: ")
+                        continue
+                    while k < 0 or k > len(player["Inventory"]):
+                        try:
+                            k = int(input(f"Invalid choice, please try again: "))
+                            if 0 <= k <= len(player["Inventory"]):
+                                break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    if k == 0:
+                        print(f"You closed your inventory.")
+                        break
+                    if player["Inventory"][k - 1] == "Coin":
+                        print(f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                    elif player["Inventory"][k - 1] == "Fate Changer":
+                        print(f"An ancient artifact said to hold the power to defy destiny itself.\n"
+                              f"It is said that those who possess it can change an outcome that was once thought inevitable.\n"
+                              f"But be warned... fate always demands a price.")
+                    elif player["Inventory"][k - 1] == "Ring of Wisdom":
+                        print(f"A ring that makes you more clever? Sounds interesting...(Your intelligence goes up by 3!)")
+                    elif player["Inventory"][k - 1] == "Note":
+                        print(f"A Forgotten Note\n"
+                              f"Among countless books, one holds more than knowledge.\n"
+                              f"The answer lies within the very thing you seek.\n"
+                              f"Four letters reveal the truth.\n"
+                              f"Take the first letter of each word:\n"
+                              f"Beneath Old Oak, Knowledge...")
+                    elif player["Inventory"][k - 1] == "Secret Room Key":
+                        print(f"A key.. it might be related to a note?..")
+                    elif player["Inventory"][k - 1] == "Boss Room Key":
+                        print(f"The key that opens the gate of freedom?")
+                    elif player["Inventory"][k - 1] == "Health Potion":
+                        if ("Copper Armor" in player["Inventory"]) == False:
+                            if player["Health"] < 20:
+                                print(f"You used a health potion.")
+                                player["Health"] += 5
+                                player["Inventory"].remove("Health Potion")
+                                numara = 1
+                                for j in player["Inventory"]:
+                                    print(f"{numara}.{j}")
+                                    numara += 1
+                                if player["Health"] > 20:
+                                    player["Health"] = 20
+                                print(f"You have {player["Health"]} health points now.")
+                            elif player["Health"] == 20:
+                                print(f"You already have maximum amount of HP")
+                        elif ("Copper Armor" in player["Inventory"]) == True:
+                            if player["Health"] < 30:
+                                print(f"You used a health potion.")
+                                player["Health"] += 5
+                                player["Inventory"].remove("Health Potion")
+                                numara = 1
+                                for j in player["Inventory"]:
+                                    print(f"{numara}.{j}")
+                                    numara += 1
+                                if player["Health"] > 30:
+                                    player["Health"] = 30
+                                print(f"You have {player["Health"]} health points now.")
+                            elif player["Health"] == 30:
+                                print(f"You already have maximum amount of HP")
+                    elif player["Inventory"][k - 1] == "Fireball Spell":
+                        print(f"A fireball spell, might come in handy in fights.")
+                    elif player["Inventory"][k - 1] == "Antique Sword":
+                        print(
+                            f"An used, old but sharp sword. Might come in handy in fights.(It grants you +3 strength boost!)")
+                    elif player["Inventory"][k - 1] == "Copper Armor":
+                        print(f"A copper armor that is still in good shape.(It grants you +10 HP!)")
+            if m == 1:
+                if debate_stand["searched"] == False:
+                    debate_stand["searched"] = True
+                    points = 0
+                    print(f"You saw the Master Debater's(C.K.'s) Stand... He invites you to have a conversation")
+                    while True:
+                        try:
+                            t = int(input(f"All of a sudden he starts to debate with you...\n"
+                                          f"C.K.: Do you believe that people control their own destiny, or is everything already written?\n"
+                                          f"1.Everything is predetermined. No one can escape their fate.\n"
+                                          f"2.Our choices shape our destiny. We are responsible for our future.\n"
+                                          f"3.Destiny exists, but only the strongest can change it.\n"
+                                          f"Please write you answer here as a number: "))
+                            break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    while t < 1 or t > 3:
+                        try:
+                            t = int(input(f"Invalid choice, please try again: "))
+                            if 1 <= t <= 3:
+                                break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    if t == 2:
+                        print(f"C.K. seems to approve of your answer.")
+                        points += 1
+                    else:
+                        print(f"C.K.'s expression darkens. He expected a different answer from you.")
+                    while True:
+                        try:
+                            t = int(input(f"C.K.: If you had the power to save everyone, but had to sacrifice one innocent person, would you do it?\n"
+                                          f"1.Yes. Saving everyone is worth one sacrifice.\n"
+                                          f"2.No. An innocent life should never be sacrificed.\n"
+                                          f"3.It depends on who that person is and what they mean to me.\n"
+                                          f"Please write you answer here as a number: "))
+                            break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    while t < 1 or t > 3:
+                        try:
+                            t = int(input(f"Invalid choice, please try again: "))
+                            if 1 <= t <= 3:
+                                break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    if t == 2:
+                        print(f"C.K. nods...")
+                        points += 1
+                    else:
+                        print(f"C.K. lets out a quiet sigh. It seems you failed to understand his point.")
+                    while True:
+                        try:
+                            t = int(input(f"C.K.: Those who sacrificed their lives for a cause... Those who never got to see the future they fought for... Were their lives meaningless?\n"
+                                          f"1.Yes. If they never witnessed the result of their sacrifice, their lives were meaningless.\n"
+                                          f"2.Their sacrifice matters only if it leads to victory. Otherwise, it was all in vain.\n"
+                                          f"3.No. Their lives were not meaningless. Their sacrifices become part of the future they helped others reach.\n"
+                                          f"Please write you answer here as a number: "))
+                            break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    while t < 1 or t > 3:
+                        try:
+                            t = int(input(f"Invalid choice, please try again: "))
+                            if 1 <= t <= 3:
+                                break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    if t == 3:
+                        print(f"For the first time, C.K. seems genuinely relieved.")
+                        points += 1
+                    else:
+                        print(f"C.K. slowly shakes his head, seemingly unconvinced.")
+                    if points >= 2:
+                        print(f"C.K.:Interesting... You do not simply accept the world as it is. You question it, challenge it, and perhaps... you are worthy of changing it.")
+                        print(f"C.K. gives you an item that even fate itself couldn't bear...")
+                        player["Inventory"].append("Fate Changer")
+                    elif points < 2:
+                        print(f"C.K. seems deeply disappointed... It appears you couldn't live up to his standards.")
+                elif debate_stand["searched"] == True:
+                    print(f"You have already debated with The Master Debater....")
+shining_armor = {"name": "Shining Armor", "item": "True Key", "searched": False}
+locked_door = {"name": "A Locked Door", "item": None, "searched": False}
+boss_room_objects = [shining_armor, locked_door]
+def boss_room(player):
+    print(f"You step into the final chamber.\n"
+        "The air is heavy. Every step echoes through the vast hall.\n"
+        "At the far end of the room, a figure stands motionless, covered in shining armor.\n"
+        "There is no turning back now.\n"
+        "You have fought, suffered, and made your choices. Every action has led you here.\n"
+        "But what is justice, really?\n"
+        "Is it punishing those who have done wrong?\n"
+        "Or accepting the consequences of your own actions?\n"
+        "The time for judgment has come.\n"
+        "\n"
+        "Let justice be served...")
+    number = 1
+    for i in boss_room_objects:
+        print(f"{number}. {i["name"]}")
+        number += 1
+    print(f"0. Inventory")
+    while True:
+            player["Inventory"].sort()
+            while player["Inventory"].count("Coin") >= 3:
+                print(f"Your 3 coins got turned into a health potion.")
+                player["Inventory"].append("Health Potion")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+                player["Inventory"].remove("Coin")
+            try:
+                m = int(input(f"What do you want to interact with? Write the number here: "))
+            except ValueError:
+                print(f"Please enter a valid number.")
+                continue
+            while m < 0 or m > 2:
+                try:
+                    m = int(input(f"Invalid choice, please try again: "))
+                    if 0 <= m <= 2:
+                        break
+                except ValueError:
+                    print(f"Please enter a valid number.")
+                    continue
+            numara = 1
+            if m == 1:
+                if shining_armor["searched"] == False:
+                    shining_armor["searched"] = True
+                    print(f"You approach the shining armor, its surface reflecting the faint light of the chamber.\n"
+                            "At first, it appears to be nothing more than an abandoned suit of armor.\n"
+                            "But as you move closer, you hear a faint metallic sound coming from within...\n"
+                            "Suddenly, the armor begins to move.\n"
+                            "Two glowing eyes emerge from beneath the helmet.\n"
+                            "A deep voice echoes through the chamber:\n"
+                            "You have come far, stranger. But your journey ends here.\"\n"
+                            "The armor raises its weapon and steps forward.\n"
+                            "THE GUARD HAS AWAKENED!")
+                elif shining_armor["searched"] == True:
+                    print(f"The armor lies scattered across the cold stone floor, its once-imposing form reduced to nothing more than broken pieces of metal.\n"
+                            "The glowing eyes have faded, and the deep voice that once echoed through the chamber is now silent.\n"
+                            "Among the scattered remains, you notice a strange object that seems to have fallen from the armor.\n"
+                            "The Guard is defeated. Your path forward is finally clear.")
+            elif m == 2:
+                if ("True Key" in player["Inventory"]) == False:
+                    print(f"This door is locked.")
+                else:
+                    print(f"You insert the True Key into the ancient lock.\n"
+                            "For a moment, nothing happens...\n"
+                            "Then, a deep rumble echoes throughout the chamber.\n"
+                            "The enormous doors begin to open, revealing a path bathed in a faint golden light.\n"
+                            "A strange feeling washes over you. Is it fear? Relief? Or perhaps the weight of justice yet to come?\n"
+                            "You take a deep breath and step forward.\n"
+                            "There is no turning back now.\n"
+                            "\n"
+                            "Your final judgment awaits.")
+            elif m == 0:
+                for j in player["Inventory"]:
+                    print(f"{numara}.{j}")
+                    numara += 1
+                print(f"0.Exit inventory.")
+                while True:
+                    try:
+                        k = int(input(f"What do you want to interact with from your inventory? Write the number here: "))
+                    except ValueError:
+                        print(f"Please enter a valid number: ")
+                        continue
+                    while k < 0 or k > len(player["Inventory"]):
+                        try:
+                            k = int(input(f"Invalid choice, please try again: "))
+                            if 0 <= k <= len(player["Inventory"]):
+                                break
+                        except ValueError:
+                            print(f"Please enter a valid number.")
+                            continue
+                    if k == 0:
+                        print(f"You closed your inventory.")
+                        break
+                    if player["Inventory"][k - 1] == "Coin":
+                        print(f"It is a coin made of gold, legends say when there is 3 coins alltogether they make a beverage that heals you...")
+                    elif player["Inventory"][k - 1] == "Fate Changer":
+                        print(f"An ancient artifact said to hold the power to defy destiny itself. It is said that those who possess it can change an outcome that was once thought inevitable. But be warned... fate always demands a price.")
+                    elif player["Inventory"][k - 1] == "Ring of Wisdom":
+                        print(f"A ring that makes you more clever? Sounds interesting...(Your intelligence goes up by 3!)")
+                    elif player["Inventory"][k - 1] == "Note":
+                        print(f"A Forgotten Note\n"
+                              f"Among countless books, one holds more than knowledge.\n"
+                              f"The answer lies within the very thing you seek.\n"
+                              f"Four letters reveal the truth.\n"
+                              f"Take the first letter of each word:\n"
+                              f"Beneath Old Oak, Knowledge...")
+                    elif player["Inventory"][k - 1] == "Secret Room Key":
+                        print(f"A key.. it might be related to a note?..")
+                    elif player["Inventory"][k - 1] == "Boss Room Key":
+                        print(f"The key that opens the gate of freedom?")
+                    elif player["Inventory"][k - 1] == "Health Potion":
+                        if ("Copper Armor" in player["Inventory"]) == False:
+                            if player["Health"] < 20:
+                                print(f"You used a health potion.")
+                                player["Health"] += 5
+                                player["Inventory"].remove("Health Potion")
+                                numara = 1
+                                for j in player["Inventory"]:
+                                    print(f"{numara}.{j}")
+                                    numara += 1
+                                if player["Health"] > 20:
+                                    player["Health"] = 20
+                                print(f"You have {player["Health"]} health points now.")
+                            elif player["Health"] == 20:
+                                print(f"You already have maximum amount of HP")
+                        elif ("Copper Armor" in player["Inventory"]) == True:
+                            if player["Health"] < 30:
+                                print(f"You used a health potion.")
+                                player["Health"] += 5
+                                player["Inventory"].remove("Health Potion")
+                                numara = 1
+                                for j in player["Inventory"]:
+                                    print(f"{numara}.{j}")
+                                    numara += 1
+                                if player["Health"] > 30:
+                                    player["Health"] = 30
+                                print(f"You have {player["Health"]} health points now.")
+                            elif player["Health"] == 30:
+                                print(f"You already have maximum amount of HP")
+                    elif player["Inventory"][k - 1] == "Fireball Spell":
+                        print(f"A fireball spell, might come in handy in fights.")
+                    elif player["Inventory"][k - 1] == "Antique Sword":
+                        print(f"An used, old but sharp sword. Might come in handy in fights.(It grants you +3 strength boost!)")
+                    elif player["Inventory"][k - 1] == "Copper Armor":
+                        print(f"A copper armor that is still in good shape.(It grants you +10 HP!)")
