@@ -86,8 +86,7 @@ def start_combat(player, enemy):
 
                     
         elif choice == str(leave):
-            print(f"You run away from the {enemy["Name"]}, only to find out that the door you came from is locked. It seems like the {enemy["Name"]} went to sleep again and rehealed, perhaps you will have an even harder time now...")
-            
+
             return "quit"
         
         else:
