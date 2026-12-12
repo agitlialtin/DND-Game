@@ -1,8 +1,9 @@
 def create_player():
     a = input(f"Give your hero a name: ")
+    print()
     inventory = ["Health Potion"]
     player_info = {"Name": a, "Health": 20, "Health Potions": 1, "Strength": 1, "Dexterity": 1, "Intelligence": 1, "Charisma": 1, "Wit": 1, "Inventory": inventory}
-    b = input(f"You can choose one role, this role will determine your attributes. Those are your choices:\n"
+    b = input(f"You must choose one role, this role will determine your attributes:\n"
               f"Attributes/Roles    | Brute | Scout | Scholar | Charmer | Investigator |\n"
               f"Strength:           |   3   |   1   |    1    |    1    |       1      |\n"
               f"Dexterity:          |   1   |   3   |    1    |    1    |       1      |\n"
@@ -17,7 +18,8 @@ def create_player():
             b = b.lower()
         else:
             break
-    print(b)
+    print()
+    print("Selected role:" , b)
     if b == "brute":
          player_info["Strength"] = 3
     elif b == "scout":
