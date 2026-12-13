@@ -42,7 +42,7 @@ def start_combat(player, enemy):
         print(f"[{option}] Run Away")
         leave = option
         print()
-        
+
         choice = input("What do you want to do? (Enter a Number): ")
         print()
         
@@ -50,7 +50,7 @@ def start_combat(player, enemy):
         
         if choice == str(attack):
             dice = random.randint(1, 20) + player_attack
-            print("You've rolled" , dice)
+            print("You've rolled" , dice - player_attack)
             if dice > 15:
                 damage = 5
             elif dice >= 10:

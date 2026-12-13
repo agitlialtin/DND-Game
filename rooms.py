@@ -172,7 +172,7 @@ def room_made_in_heaven(player):
                 print(f"You searched: {(madeinheaven_objects[n - 1])["name"]}")
                 x = random.randint(1, 20)
                 wit = player["Wit"]
-                print(f"Dice: {wit + x}")
+                print(f"Dice: {x}")
                 if wit + x >= 1:
                     if (madeinheaven_objects[n - 1]["item"]) == None:
                         print(f"There is no item in this object.")
@@ -189,7 +189,7 @@ def room_made_in_heaven(player):
                 print(f"You searched: {(madeinheaven_objects[n - 1])["name"]}")
                 x = random.randint(1, 20)
                 wit = player["Wit"]
-                print(f"Dice: {wit + x}")
+                print(f"Dice: {x}")
                 if wit + x >= 12:
                     if (madeinheaven_objects[n - 1]["item"]) == None:
                         print(f"There is no item in this object.")
@@ -396,7 +396,7 @@ def room_of_agony(player):
                     print(f"You searched: {(room_of_agony_objects[m - 1])["name"]}")
                     j = random.randint(1, 20)
                     wit = player["Wit"]
-                    print(f"Dice: {wit + j}")
+                    print(f"Dice: {j}")
                     if wit + j >= 12:
                         if (room_of_agony_objects[m - 1]["item"]) == None:
                             print(f"There is no item in this object.")
@@ -578,7 +578,7 @@ def hall_of_judgement(player):
                     print(f"You searched: {(hall_of_judgement_objects[m - 1])["name"]}")
                     j = random.randint(1, 20)
                     wit = player["Wit"]
-                    print(f"Dice: {wit + j}")
+                    print(f"Dice: {j}")
                     if wit + j >= 12:
                         if (hall_of_judgement_objects[m - 1]["item"]) == None:
                             print(f"There is no item in this object.")

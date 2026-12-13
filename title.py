@@ -7,7 +7,7 @@ def slowtext(text, delay):
         time.sleep(delay)
 
 def logo():
-    slowtext("                   Ali Eren Güloğlu & Kıvanç Sunar Presents:" , 0.01)
+    slowtext("                   Kıvanç Sunar & Ali Eren Güloğlu Presents:" , 0.01)
     slowtext(title(), 0.01)
     slowtext("Sanctus, sanctus, sanctus Dominus exercituum; plena est omnis terra gloria eius.\n" , 0.01)
     time.sleep(1)
