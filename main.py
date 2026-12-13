@@ -1,12 +1,9 @@
 from player import show_player, create_player
 from rooms import room_made_in_heaven, room_of_agony, hall_of_judgement, secret_room, boss_room
-from enemies import guard
-from combat import start_combat
 from title import logo
 
 
 logo()
-
 
 
 player = create_player()
@@ -27,5 +24,3 @@ while current_room != "":
         current_room = secret_room(player)
     elif current_room == "Boss Room":
         current_room = boss_room(player)
-
-        

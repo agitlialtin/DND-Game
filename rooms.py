@@ -11,7 +11,8 @@ from combat import start_combat
 from enemies import guard
 from sprites import heavenmap, agonymap, judgementmap, secretmap, finalmap, mastersprite, puccisprite, guardsprite, \
     gameover, secretend, goodend, badend, thanks
-
+from title import slowtext
+import time
 
 def room_made_in_heaven(player):
     import random
@@ -890,9 +891,12 @@ def boss_room(player):
                             player["Inventory"].append("True Key")
                             print("You found the True Key among the Guard's remains!")
                         elif result == "defeat":
+                            time.sleep(1)
                             badend()
+                            time.sleep(1)
                             gameover()
-                            thanks()
+                            time.sleep(1)
+
                             return ""
                         elif result == "quit":
                             print(f"You run away from the Guard, only to find out that the door you came from is locked.\n"
@@ -905,7 +909,8 @@ def boss_room(player):
                             real_guard = "Mentor Joseph"
                         if result == "victory":
                             shining_armor["searched"] = True
-                            print("The Guard falls to his knees, his armor shaking under the weight of his defeat.\n"
+                            print()
+                            slowtext("The Guard falls to his knees, his armor shaking under the weight of his defeat.\n"
                                   "You raise your weapon, ready to deliver the final blow.\n"
                                   "But just before you strike, a familiar voice echoes from beneath the helmet:\n"
                                   "\"Wait... You don't recognize me, do you?\"\n"
@@ -919,13 +924,16 @@ def boss_room(player):
                                   "For the first time, there is no battle left to fight.\n"
                                   "The two of you exchange a quiet smile and walk out of the chamber together, leaving the past behind.\n"
                                   "\n"
-                                  "FATE HAS BEEN CHANGED.")
+                                  "FATE HAS BEEN CHANGED." , 0.07)
+                            time.sleep(1)
                             secretend()
-                            gameover()
+                            time.sleep(1)
                             thanks()
+                            time.sleep(1)
                             return ""
                         elif result == "defeat":
-                            print("Your strength finally gives out, and you fall to your knees.\n"
+                            print()
+                            slowtext("Your strength finally gives out, and you fall to your knees.\n"
                                   "The Guard approaches slowly, raising his weapon for the final blow.\n"
                                   "But just before he strikes, he suddenly stops.\n"
                                   "\"Wait... Don't you recognize me?\"\n"
@@ -939,11 +947,16 @@ def boss_room(player):
                                   "For the first time, there is no battle left to fight.\n"
                                   "The two of you exchange a quiet smile and walk out of the chamber together, leaving the past behind.\n"
                                   "\n"
-                                  "FATE HAS BEEN CHANGED.")
+                                  "FATE HAS BEEN CHANGED." , 0.07)
+                            time.sleep(1)
                             secretend()
-                            gameover()
+                            time.sleep(1)
                             thanks()
+                            time.sleep(1)
                             return ""
+                        elif result == "quit":
+                            print(f"You run away from the Guard, only to find out that the door you came from is locked.\n"
+                                  f"It seems like the Guard went to sleep again and rehealed, perhaps you will have an even harder time now...")
                 else:
                     print(f"The armor lies scattered across the cold stone floor, its once-imposing form reduced to nothing more than broken pieces of metal.\n"
                             "The glowing eyes have faded, and the deep voice that once echoed through the chamber is now silent.\n"
@@ -953,7 +966,8 @@ def boss_room(player):
                 if ("True Key" in player["Inventory"]) == False:
                     print(f"This door is locked.")
                 else:
-                    print(f"You insert the True Key into the ancient lock.\n"
+                    print()
+                    slowtext(f"You insert the True Key into the ancient lock.\n"
                             "For a moment, nothing happens...\n"
                             "Then, a deep rumble echoes throughout the chamber.\n"
                             "The enormous doors begin to open, revealing a path bathed in a faint golden light.\n"
@@ -961,10 +975,12 @@ def boss_room(player):
                             "You take a deep breath and step forward.\n"
                             "There is no turning back now.\n"
                             "\n"
-                            "Your final judgment awaits.")
+                            "Your final judgment awaits." , 0.07)
+                    time.sleep(1)
                     goodend()
-                    gameover()
+                    time.sleep(1)
                     thanks()
+                    time.sleep(1)
                     return ""
         elif m == 0:
                 for j in player["Inventory"]:
