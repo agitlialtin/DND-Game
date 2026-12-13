@@ -899,9 +899,9 @@ def boss_room(player):
                     elif ("Fate Changer" in player["Inventory"]) == True:
                         t = random.randint(1, 2)
                         if t == 1:
-                            real_guard = "Berat Karadavut"
+                            real_guard = "Mentor Beratus"
                         elif t == 2:
-                            real_guard = "Yusuf Güngör"
+                            real_guard = "Mentor Joseph"
                         if result == "victory":
                             shining_armor["searched"] = True
                             print("The Guard falls to his knees, his armor shaking under the weight of his defeat.\n"
