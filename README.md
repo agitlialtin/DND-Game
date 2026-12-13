@@ -1,6 +1,4 @@
 # DND-Game
-A DND like python game.
-# DND-Game
 
 A Python-based text adventure game developed for the CSE101 Computer Engineering Concepts and Algorithms course at Yeditepe University.
 
