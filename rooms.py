@@ -9,7 +9,9 @@ madeinheaven_objects = [train_component, boot, table, cd_player, moon_model, fat
 
 from combat import start_combat
 from enemies import guard
-from sprites import heavenmap, agonymap, judgementmap, secretmap, finalmap, mastersprite, puccisprite, guardsprite
+from sprites import heavenmap, agonymap, judgementmap, secretmap, finalmap, mastersprite, puccisprite, guardsprite, \
+    gameover, secretend, goodend, badend
+
 
 def room_made_in_heaven(player):
     import random
@@ -404,7 +406,7 @@ def room_of_agony(player):
                             room_of_agony_objects[m - 1]["item"] = None
                     else:
                         print(f"You found nothing.")
-        else:
+                else:
                     print(f"You have already searched the object!")
 judgement_statue = {"name": "Judgement Statue", "item": "Coin", "searched": False}
 ancient_book = {"name": "Ancient Book", "item": "Ring of Wisdom", "searched": False}
@@ -756,10 +758,10 @@ def secret_room(player):
                         print()
                     while True:
                         try:
-                            t = int(input(f"C.K.: If you had the power to save everyone, but had to sacrifice one innocent person, would you do it?\n"
-                                          f"[1] Yes. Saving everyone is worth one sacrifice.\n"
-                                          f"[2] No. An innocent life should never be sacrificed.\n"
-                                          f"[3] It depends on who that person is and what they mean to me.\n"
+                            t = int(input(f"C.K.: If you had to sacrifice someone you love to save 1,000 people, would you do it?\n"
+                                          f"[1] Yes. Saving 1,000 lives is worth the sacrifice.\n"
+                                          f"[2] No. I could never sacrifice someone I love.\n"
+                                          f"[3] It depends on who that person is and the circumstances.\n"
                                           f"Please write you answer here as a number: "))
                             print()
                             break
@@ -824,6 +826,7 @@ shining_armor = {"name": "Shining Armor", "item": "True Key", "searched": False}
 locked_door = {"name": "A Locked Door", "item": None, "searched": False}
 boss_room_objects = [shining_armor, locked_door]
 def boss_room(player):
+    import random
     finalmap()
     print(f"You step into the final chamber.\n"
         "The air is heavy. Every step echoes through the vast hall.\n"
@@ -881,18 +884,63 @@ def boss_room(player):
                             "THE GUARD HAS AWAKENED!")
                     guardsprite()
                     result = start_combat(player, guard.copy())
-                    if result == "victory":
-                        shining_armor["searched"] = True
-                        player["Inventory"].append("True Key")
-                        print("You found the True Key among the Guard's remains!")
-                        
-                    elif result == "defeat":
-                        return ""
-                    
-                    elif result == "quit":
-                        print(f"You run away from the Guard, only to find out that the door you came from is locked. It seems like the Guard went to sleep again and rehealed, perhaps you will have an even harder time now...")
-                    
-                    
+                    if ("Fate Changer" in player["Inventory"]) == False:
+                        if result == "victory":
+                            shining_armor["searched"] = True
+                            player["Inventory"].append("True Key")
+                            print("You found the True Key among the Guard's remains!")
+                        elif result == "defeat":
+                            badend()
+                            gameover()
+                            return ""
+                        elif result == "quit":
+                            print(f"You run away from the Guard, only to find out that the door you came from is locked.\n"
+                                  f"It seems like the Guard went to sleep again and rehealed, perhaps you will have an even harder time now...")
+                    elif ("Fate Changer" in player["Inventory"]) == True:
+                        t = random.randint(1, 2)
+                        if t == 1:
+                            real_guard = "Berat Karadavut"
+                        elif t == 2:
+                            real_guard = "Yusuf Güngör"
+                        if result == "victory":
+                            shining_armor["searched"] = True
+                            print("The Guard falls to his knees, his armor shaking under the weight of his defeat.\n"
+                                  "You raise your weapon, ready to deliver the final blow.\n"
+                                  "But just before you strike, a familiar voice echoes from beneath the helmet:\n"
+                                  "\"Wait... You don't recognize me, do you?\"\n"
+                                  "You hesitate and slowly remove his helmet.\n"
+                                  "Your eyes widen in disbelief.\n"
+                                  f"It is {real_guard}.\n"
+                                  "The two of you stare at each other in silence. The enemy you had fought so desperately to defeat was never truly a stranger.\n"
+                                  f"{real_guard} slowly stands up and lowers his weapon.\n"
+                                  "\"Perhaps fate brought us here for a reason... Perhaps we were never meant to be enemies.\"\n"
+                                  "You lower your weapon as well.\n"
+                                  "For the first time, there is no battle left to fight.\n"
+                                  "The two of you exchange a quiet smile and walk out of the chamber together, leaving the past behind.\n"
+                                  "\n"
+                                  "FATE HAS BEEN CHANGED.")
+                            secretend()
+                            gameover()
+                            return ""
+                        elif result == "defeat":
+                            print("Your strength finally gives out, and you fall to your knees.\n"
+                                  "The Guard approaches slowly, raising his weapon for the final blow.\n"
+                                  "But just before he strikes, he suddenly stops.\n"
+                                  "\"Wait... Don't you recognize me?\"\n"
+                                  "He slowly removes his helmet.\n"
+                                  "Your eyes widen in disbelief.\n"
+                                  f"It is {real_guard}.\n"
+                                  "You stare at each other in silence. The enemy you had fought so desperately was never truly a stranger.\n"
+                                  f"{real_guard} lowers his weapon and offers you his hand.\n"
+                                  "\"Perhaps fate brought us here for a reason... Perhaps we were never meant to be enemies.\"\n"
+                                  "You accept his hand and slowly get back on your feet.\n"
+                                  "For the first time, there is no battle left to fight.\n"
+                                  "The two of you exchange a quiet smile and walk out of the chamber together, leaving the past behind.\n"
+                                  "\n"
+                                  "FATE HAS BEEN CHANGED.")
+                            secretend()
+                            gameover()
+                            return ""
                 else:
                     print(f"The armor lies scattered across the cold stone floor, its once-imposing form reduced to nothing more than broken pieces of metal.\n"
                             "The glowing eyes have faded, and the deep voice that once echoed through the chamber is now silent.\n"
@@ -911,6 +959,8 @@ def boss_room(player):
                             "There is no turning back now.\n"
                             "\n"
                             "Your final judgment awaits.")
+                    goodend()
+                    gameover()
                     return ""
         elif m == 0:
                 for j in player["Inventory"]:

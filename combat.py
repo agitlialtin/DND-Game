@@ -7,7 +7,7 @@ def start_combat(player, enemy):
     print()
     
     max_health = 30 if "Copper Armor" in player["Inventory"] else 20    
-    player_attack = 3 + player["Strength"] if "Antique Sword" in player["Inventory"] else player["Strength"]
+    player_attack = player["Strength"]
     
     
     while player["Health"] > 0 and enemy["Health"] > 0:
@@ -49,14 +49,14 @@ def start_combat(player, enemy):
         
         
         if choice == str(attack):
-            dice = random.randint(1, 20)
+            dice = random.randint(1, 20) + player_attack
             print("You've rolled" , dice)
             if dice > 15:
-                damage = 5 + player_attack
+                damage = 5
             elif dice >= 10:
-                damage = 3 + player_attack
+                damage = 3
             else:
-                damage = 1 + player_attack 
+                damage = 1
           
             enemy_old_health = enemy["Health"]
             enemy["Health"] -= damage

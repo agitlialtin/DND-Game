@@ -12,7 +12,8 @@ logo()
 player = create_player()
 show_player(player)
 
-input("\nPress [ENTER] to begin...")
+input("Press [ENTER] to begin...\n"
+      "")
 
 current_room = "Made in Heaven"
 while current_room != "":
