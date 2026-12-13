@@ -10,7 +10,7 @@ madeinheaven_objects = [train_component, boot, table, cd_player, moon_model, fat
 from combat import start_combat
 from enemies import guard
 from sprites import heavenmap, agonymap, judgementmap, secretmap, finalmap, mastersprite, puccisprite, guardsprite, \
-    gameover, secretend, goodend, badend
+    gameover, secretend, goodend, badend, thanks
 
 
 def room_made_in_heaven(player):
@@ -892,6 +892,7 @@ def boss_room(player):
                         elif result == "defeat":
                             badend()
                             gameover()
+                            thanks()
                             return ""
                         elif result == "quit":
                             print(f"You run away from the Guard, only to find out that the door you came from is locked.\n"
@@ -921,6 +922,7 @@ def boss_room(player):
                                   "FATE HAS BEEN CHANGED.")
                             secretend()
                             gameover()
+                            thanks()
                             return ""
                         elif result == "defeat":
                             print("Your strength finally gives out, and you fall to your knees.\n"
@@ -940,6 +942,7 @@ def boss_room(player):
                                   "FATE HAS BEEN CHANGED.")
                             secretend()
                             gameover()
+                            thanks()
                             return ""
                 else:
                     print(f"The armor lies scattered across the cold stone floor, its once-imposing form reduced to nothing more than broken pieces of metal.\n"
@@ -961,6 +964,7 @@ def boss_room(player):
                             "Your final judgment awaits.")
                     goodend()
                     gameover()
+                    thanks()
                     return ""
         elif m == 0:
                 for j in player["Inventory"]:
