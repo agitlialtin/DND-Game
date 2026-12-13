@@ -50,6 +50,7 @@ The game runs in the terminal.
 ## Sources
 
 - CSE101 Python Adventure Project instructions.
+- ASCII Art Archive & LachlanArthur's Braille ASCII Art websites for creating sprites.
 
 ## AI Assistance Declaration
 
