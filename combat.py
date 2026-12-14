@@ -65,7 +65,7 @@ def start_combat(player, enemy):
             print(f"You've dealt {enemy_old_health - enemy["Health"]} damage!") 
         
         
-        elif choice == str(spell):
+        elif spell is not None and choice == str(spell):
             player["Inventory"].remove("Fireball Spell")
             enemy_old_health = enemy["Health"]
             enemy["Health"] -= 10
@@ -74,7 +74,7 @@ def start_combat(player, enemy):
             print(f"Your fireball dealt {enemy_old_health - enemy["Health"]} damage!")
 
 
-        elif choice == str(potion):
+        elif potion is not None and choice == str(potion):
             old_health = player["Health"]
             player["Health"] += 5
             player["Inventory"].remove("Health Potion")

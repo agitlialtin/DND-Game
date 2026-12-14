@@ -572,11 +572,11 @@ def hall_of_judgement(player):
                         while a != "BOOK":
                             a = input(f"Please enter the password: ")
                             print()
-                            if a == "Exit":
+                            if a == "EXIT":
                                 return "Hall of Judgement"
                             if a != "BOOK":
                                 print(f"Invalid password, please try again.")
-                                print(f"If you want to exit, type 'Exit'. You can always come back.")
+                                print(f"If you want to exit, type 'EXIT'. You can always come back.")
                         if a == "BOOK":
                             print(f"You have entered the secret room...")
                             return "Secret Room"
