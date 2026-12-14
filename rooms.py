@@ -1,3 +1,5 @@
+from player import show_player
+
 father_pucci = {"name": "Father Pucci", "item": "Fireball Spell", "spoken": False}
 train_component = {"name": "Train Component", "item": "Coin", "searched": False}
 boot = {"name": "Boot", "item": "Health Potion", "searched": False}
@@ -26,6 +28,7 @@ def room_made_in_heaven(player):
             print(f"[{number}] {i["name"]}")
             number += 1
         print(f"[0] Inventory")
+        print(f"[-1] Player Stats")
         player["Inventory"].sort()
         while player["Inventory"].count("Coin") >= 3:
             print(f"Your 3 coins got turned into a health potion.")
@@ -40,16 +43,18 @@ def room_made_in_heaven(player):
             print(f"Please enter a valid number.")
             print()
             continue
-        while n < 0 or n > 7:
+        while n < -1 or n > 7:
             try:
                 n = int(input(f"Invalid choice, please try again: "))
                 print()
-                if 0 <= n <= 7:
+                if -1 <= n <= 7:
                     break
             except ValueError:
                 continue
         numara = 1
-        if n == 0:
+        if n == -1:
+            show_player(player)
+        elif n == 0:
             for j in player["Inventory"]:
                 print(f"[{numara}] {j}")
                 numara += 1
@@ -222,7 +227,7 @@ def room_of_agony(player):
             print(f"[{number}] {i["name"]}")
             number += 1
         print(f"[0] Inventory")
-    
+        print(f"[-1] Player Stats")
         player["Inventory"].sort()
         while player["Inventory"].count("Coin") >= 3:
             print(f"Your 3 coins got turned into a health potion.")
@@ -236,17 +241,19 @@ def room_of_agony(player):
         except ValueError:
             print(f"Please enter a valid number.")
             continue
-        while m < 0 or m > 8:
+        while m < -1 or m > 8:
             try:
                 m = int(input(f"Invalid choice, please try again: "))
                 print()
-                if 0 <= m <= 8:
+                if -1 <= m <= 8:
                     break
             except ValueError:
                 print(f"Please enter a valid number.")
                 continue
         numara = 1
-        if m == 0:
+        if m == -1:
+            show_player(player)
+        elif m == 0:
             for j in player["Inventory"]:
                 print(f"[{numara}] {j}")
                 numara += 1
@@ -428,7 +435,7 @@ def hall_of_judgement(player):
             print(f"[{number}] {i["name"]}")
             number += 1
         print(f"[0] Inventory")
-    
+        print(f"[-1] Player Stats")
         player["Inventory"].sort()
         while player["Inventory"].count("Coin") >= 3:
                 print(f"Your 3 coins got turned into a health potion.")
@@ -442,17 +449,19 @@ def hall_of_judgement(player):
         except ValueError:
                 print(f"Please enter a valid number.")
                 continue
-        while m < 0 or m > 7:
+        while m < -1 or m > 7:
                 try:
                     m = int(input(f"Invalid choice, please try again: "))
                     print()
-                    if 0 <= m <= 7:
+                    if -1 <= m <= 7:
                         break
                 except ValueError:
                     print(f"Please enter a valid number.")
                     continue
         numara = 1
-        if m == 0:
+        if m == -1:
+            show_player(player)
+        elif m == 0:
                 for j in player["Inventory"]:
                     print(f"[{numara}] {j}")
                     numara += 1
@@ -605,7 +614,7 @@ def secret_room(player):
             print(f"[{number}] {i["name"]}")
             number += 1
         print(f"[0] Inventory")
-    
+        print(f"[-1] Player Stats")
         player["Inventory"].sort()
         while player["Inventory"].count("Coin") >= 3:
                 print(f"Your 3 coins got turned into a health potion.")
@@ -619,17 +628,19 @@ def secret_room(player):
         except ValueError:
                 print(f"Please enter a valid number.")
                 continue
-        while m < 0 or m > 3:
+        while m < -1 or m > 3:
                 try:
                     m = int(input(f"Invalid choice, please try again: "))
                     print()
-                    if 0 <= m <= 3:
+                    if -1 <= m <= 3:
                         break
                 except ValueError:
                     print(f"Please enter a valid number.")
                     continue
         numara = 1
-        if m == 3:
+        if m == -1:
+            show_player(player)
+        elif m == 3:
                 if ancient_scroll["searched"] == False:
                     ancient_scroll["searched"] = True
                     print(f"As you explore the room, something catches your eye: an ancient scroll lying nearby.\n"
@@ -847,7 +858,7 @@ def boss_room(player):
             print(f"[{number}] {i["name"]}")
             number += 1
         print(f"[0] Inventory")
-    
+        print(f"[-1] Player Stats")
         player["Inventory"].sort()
         while player["Inventory"].count("Coin") >= 3:
                 print(f"Your 3 coins got turned into a health potion.")
@@ -861,17 +872,19 @@ def boss_room(player):
         except ValueError:
                 print(f"Please enter a valid number.")
                 continue
-        while m < 0 or m > 2:
+        while m < -1 or m > 2:
                 try:
                     m = int(input(f"Invalid choice, please try again: "))
                     print()
-                    if 0 <= m <= 2:
+                    if -1 <= m <= 2:
                         break
                 except ValueError:
                     print(f"Please enter a valid number.")
                     continue
         numara = 1
-        if m == 1:
+        if m == -1:
+            show_player(player)
+        elif m == 1:
                 if shining_armor["searched"] == False:
 
                     print(f"You approach the shining armor, its surface reflecting the faint light of the chamber.\n"

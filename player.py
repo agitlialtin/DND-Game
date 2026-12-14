@@ -33,7 +33,7 @@ def create_player():
     return player_info
 def show_player(player):
     print(f"Your hero's name: {player["Name"]}\n"
-          f"Health: {player["Health"]} | Potions: {player["Health Potions"]}\n"
+          f"Health: {player["Health"]}\n"
           f"Attributes\n"
           f"Strength:       {player["Strength"]}\n"
           f"Dexterity:      {player["Dexterity"]}\n"
